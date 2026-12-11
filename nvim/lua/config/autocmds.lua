@@ -44,9 +44,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
       return
     end
 
-    local supports_formatting = client:supports_method("textDocument/formatting", args.buf)
-      or client:supports_method("textDocument/rangeFormatting", args.buf)
-
-    require("config.keymaps").setup_lsp_buffer_keymaps(args.buf, client.name, supports_formatting)
+    require("config.keymaps").setup_lsp_buffer_keymaps(args.buf)
   end,
 })

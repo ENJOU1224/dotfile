@@ -35,7 +35,7 @@ map("n", "<leader>cc", "gcc", { remap = true, silent = true, desc = "Toggle line
 map("x", "<leader>cc", "gc", { remap = true, silent = true, desc = "Toggle selection comment" })
 
 -- 函数：设置 LSP 相关的缓冲区本地快捷键
-function M.setup_lsp_buffer_keymaps(bufnr, _client_name, client_supports_formatting_flag)
+function M.setup_lsp_buffer_keymaps(bufnr)
   local map_buf = function(mode, lhs, rhs, desc_text)
     vim.keymap.set(mode, lhs, rhs, get_buf_map_opts(bufnr, desc_text))
   end
@@ -48,12 +48,6 @@ function M.setup_lsp_buffer_keymaps(bufnr, _client_name, client_supports_formatt
   end, "Preview LSP definition")
   map_buf("n", "<leader>rn", vim.lsp.buf.rename, "LSP Rename Symbol")
   map_buf({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "LSP Code Actions")
-
-  if client_supports_formatting_flag then
-    map_buf({ "n", "x" }, "<leader>cf", function()
-      vim.lsp.buf.format({ bufnr = bufnr, async = true })
-    end, "LSP Format (File/Selection)")
-  end
 end
 
 return M
