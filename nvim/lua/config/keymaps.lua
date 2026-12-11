@@ -5,7 +5,6 @@ local function get_buf_map_opts(bufnr, desc_text)
 end
 
 local map = vim.keymap.set
-vim.g.mapleader = "\\"
 
 -- 清除搜索高亮
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { silent = true, desc = "Clear search highlight" })

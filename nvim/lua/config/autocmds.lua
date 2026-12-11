@@ -1,17 +1,34 @@
--- Autocmds are automatically loaded on the VeryLazy event
--- Default autocmds that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/autocmds.lua
--- Add any additional autocmds here
+vim.diagnostic.config({
+  severity_sort = true,
+  virtual_text = true,
+  float = {
+    border = "rounded",
+    source = "if_many",
+  },
+})
 
 -- 当光标停留在某处时，自动在浮动窗口中打开诊断信息
-vim.api.nvim_create_autocmd({ "CursorHold" }, {
-	pattern = "*",
-	callback = function()
-		vim.diagnostic.open_float(nil, {
-			focus = false, -- 保持焦点在编辑窗口
-			scope = "cursor", -- 只显示光标处的诊断
-		})
-	end,
+vim.api.nvim_create_autocmd("CursorHold", {
+  group = vim.api.nvim_create_augroup("UserDiagnosticFloat", { clear = true }),
+  callback = function(args)
+    if vim.bo[args.buf].buftype ~= "" or vim.api.nvim_win_get_config(0).relative ~= "" then
+      return
+    end
+    vim.diagnostic.open_float(nil, {
+      focus = false, -- 保持焦点在编辑窗口
+      scope = "cursor", -- 只显示光标处的诊断
+    })
+  end,
 })
+
+-- 复制文本时短暂高亮提示
+vim.api.nvim_create_autocmd("TextYankPost", {
+  group = vim.api.nvim_create_augroup("UserYankHighlight", { clear = true }),
+  callback = function()
+    vim.hl.hl_op()
+  end,
+})
+
 -- *.v 强制识别为 Verilog（新建空文件不会被判成 V 语言）
 vim.filetype.add({
   extension = {

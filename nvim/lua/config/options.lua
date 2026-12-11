@@ -1,35 +1,36 @@
 -- Hint: use `:h <option>` to figure out the meaning if needed
-vim.opt.clipboard = 'unnamedplus' -- use system clipboard
-vim.opt.completeopt = { 'menu', 'menuone', 'noselect'}
-vim.opt.mouse = '' -- allow the mouse to be used in Nvim
+local opt = vim.opt
 
--- Tab
-vim.opt.tabstop = 2 -- number of visual spaces per TAB
-vim.opt.softtabstop = 2 -- number of spacesin tab when editing
-vim.opt.shiftwidth = 2 -- insert 2 spaces on a tab
-vim.opt.expandtab = true -- tabs are spaces, mainly because of python
+-- Defer system clipboard detection to avoid blocking startup
+vim.schedule(function()
+  opt.clipboard = "unnamedplus"
+end)
 
--- UI config
-vim.opt.number = true -- show absolute number
-vim.opt.relativenumber = true -- add numbers to each line on the left side
-vim.opt.cursorline = true -- highlight cursor line underneath the cursor horizontally
-vim.opt.splitbelow = true -- open new vertical split bottom
-vim.opt.splitright = true -- open new horizontal splits right
-vim.opt.termguicolors = true        -- enabl 24-bit RGB color in the TUI
-vim.opt.showmode = false -- we are experienced, wo don't need the "-- INSERT --" mode hint
+opt.completeopt = { "menu", "menuone", "noinsert", "noselect" }
+opt.mouse = "" -- disable mouse support in Neovim
+opt.undofile = true -- persist undo history across sessions
+opt.confirm = true -- prompt to save changes before exiting modified buffers
+
+-- Indentation
+opt.tabstop = 2 -- number of visual spaces per TAB
+opt.softtabstop = 2 -- number of spaces for <Tab>/<BS> in Insert mode
+opt.shiftwidth = 2 -- number of spaces for each step of (auto)indent
+opt.expandtab = true -- insert spaces instead of literal TABs
+
+-- UI
+opt.number = true -- show absolute line number on current line
+opt.relativenumber = true -- show relative line numbers on other lines
+opt.cursorline = true -- highlight the current cursor line
+opt.signcolumn = "yes" -- always show sign column to prevent text shifting
+opt.scrolloff = 4 -- keep at least 4 lines visible above/below cursor
+opt.splitbelow = true -- open new horizontal splits below
+opt.splitright = true -- open new vertical splits to the right
+opt.termguicolors = true -- enable 24-bit RGB colors in the TUI
+opt.showmode = false -- hide mode text (shown in statusline)
 
 -- Searching
-vim.opt.incsearch = true -- search as characters are entered
-vim.opt.hlsearch = true -- do not highlight matches
-vim.opt.ignorecase = true -- ignore case in searches by default
-vim.opt.smartcase = true -- but make it case sensitive if an uppercase is entered
+opt.ignorecase = true -- ignore case in searches by default
+opt.smartcase = true -- make search case-sensitive when uppercase letters are used
 
--- indent
-vim.o.smartindent = true 
-
--- split 
-vim.o.splitbelow = true
-vim.o.splitright = true
-
--- 等待时间
-vim.o.updatetime = 300
+-- Timing
+opt.updatetime = 300 -- faster CursorHold and swapfile writes (ms)
