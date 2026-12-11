@@ -9,6 +9,38 @@ return {
   opts = function()
     local config = require("metals").bare_config()
     config.capabilities = require("cmp_nvim_lsp").default_capabilities()
+    config.on_attach = function()
+      require("metals").setup_dap()
+      local ok, dap = pcall(require, "dap")
+      if ok and not dap.configurations.scala then
+        dap.configurations.scala = {
+          {
+            type = "scala",
+            request = "launch",
+            name = "Run or Test Target",
+            metals = {
+              runType = "runOrTestFile",
+            },
+          },
+          {
+            type = "scala",
+            request = "launch",
+            name = "Test Target",
+            metals = {
+              runType = "testTarget",
+            },
+          },
+          {
+            type = "scala",
+            request = "attach",
+            name = "Attach to Localhost",
+            hostName = "localhost",
+            port = 5005,
+            buildTarget = "root",
+          },
+        }
+      end
+    end
     return config
   end,
 
