@@ -12,9 +12,6 @@ map("n", "<Esc>", "<cmd>nohlsearch<cr>", { silent = true, desc = "Clear search h
 -- 关闭窗口
 map("n", "<C-q>", "<cmd>close<cr>", { silent = true, desc = "Close current window" })
 
--- nvim-tree 的快捷键
-map("n", "<C-n>", "<cmd>NvimTreeToggle<cr>", { silent = true, desc = "Toggle NvimTree" })
-
 -- 快捷切换窗口
 map("n", "<C-h>", "<C-w>h", { silent = true, desc = "Move to left window" })
 map("n", "<C-j>", "<C-w>j", { silent = true, desc = "Move to lower window" })
