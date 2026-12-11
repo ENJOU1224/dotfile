@@ -12,3 +12,10 @@ vim.api.nvim_create_autocmd({ "CursorHold" }, {
 		})
 	end,
 })
+-- *.v 强制识别为 Verilog（新建空文件不会被判成 V 语言）
+vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
+ pattern = "*.v",
+ callback = function()
+   vim.bo.filetype = "verilog"
+ end,
+})

@@ -32,6 +32,27 @@ return{
           completion = cmp.config.window.bordered(),
           documentation = cmp.config.window.bordered(),
         },
+        formatting = {
+          fields = { "abbr", "kind", "menu" },
+          format = function(entry, item)
+            -- 缩短候选名称，只影响显示，不影响实际插入
+            local maxLength = 35
+            if vim.fn.strchars(item.abbr) > maxLength then
+              item.abbr = vim.fn.strcharpart(item.abbr, 0, maxLength - 1) .. "…"
+            end
+
+            -- 显示候选来源
+            local sourceNames = {
+              nvim_lsp = "[LSP]",
+              luasnip = "[Snippet]",
+              buffer = "[Buffer]",
+              path = "[Path]",
+            }
+            item.menu = sourceNames[entry.source.name] or ""
+
+            return item
+          end,
+        },
         mapping = cmp.mapping.preset.insert({
           ['<C-b>'] = cmp.mapping.scroll_docs(-4),
           ['<C-f>'] = cmp.mapping.scroll_docs(4),
@@ -40,8 +61,9 @@ return{
           ['<CR>'] = cmp.mapping(function(fallback)
             if luasnip.expandable() then
               luasnip.expand() -- 优先展开片段
-            elseif cmp.visible() then
-              cmp.confirm({ select = true }) -- 确认补全项
+            elseif cmp.visible() and cmp.get_selected_entry() then
+            -- elseif cmp.visible() then
+              cmp.confirm({ select = false }) -- 确认补全项
             else
               fallback() -- 默认回车行为
             end
@@ -65,7 +87,7 @@ return{
         }),
         preselect = cmp.PreselectMode.None,
         completion = {
-          completeopt = "menu,menuone,noinsert",
+          completeopt = "menu,menuone,noinsert,noselect",
         },
         sources = cmp.config.sources({
           { name = 'nvim_lsp' },

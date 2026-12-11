@@ -41,8 +41,10 @@ map('n', '<leader>sh', '<c-w>s', opts)
 
 -- 注释
 map('n', '<leader>cc', 'gcc', { remap = true, silent = true })
-map('v', '<leader>cc', 'gc', { remap = true, silent = true })
+map('v', '<leader>cc', 'gc' , { remap = true, silent = true })
 
+-- MarkdownPreview
+map('n', '<leader>mp', '<cmd>MarkdownPreviewToggle<cr>', { noremap = true, silent = true })
 
 -- 函数：设置 LSP 相关的缓冲区本地快捷键
 function M.setup_lsp_buffer_keymaps(bufnr, client_name, client_supports_formatting_flag)
@@ -54,6 +56,9 @@ function M.setup_lsp_buffer_keymaps(bufnr, client_name, client_supports_formatti
   map_buf('n', 'gd', vim.lsp.buf.definition, 'LSP Go to Definition')
   map_buf('n', 'K', vim.lsp.buf.hover, 'LSP Hover Documentation')
   map_buf('n', '<leader>vd', vim.lsp.buf.type_definition, 'LSP View Type Definition')
+  map_buf("n", "gk", function()
+		require("telescope.builtin").lsp_definitions({ jump_type = "never" })
+  end, "Preview LSP definition")
   map_buf('n', '<leader>rn', vim.lsp.buf.rename, 'LSP Rename Symbol')
   map_buf('n', '<leader>ca', vim.lsp.buf.code_action, 'LSP Code Actions')
   map_buf('n', 'gr', vim.lsp.buf.references, 'LSP Go to References')
