@@ -1,12 +1,14 @@
 return {
   "scalameta/nvim-metals",
-  dependencies = { "nvim-lua/plenary.nvim" },
+  dependencies = {
+    "nvim-lua/plenary.nvim",
+    "hrsh7th/cmp-nvim-lsp",
+  },
   ft = { "scala", "sbt", "java" },
 
   opts = function()
     local config = require("metals").bare_config()
     config.capabilities = require("cmp_nvim_lsp").default_capabilities()
-    config.on_attach = require("config.lsp_settings").on_attach
     return config
   end,
 

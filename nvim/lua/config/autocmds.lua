@@ -19,3 +19,18 @@ vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
    vim.bo.filetype = "verilog"
  end,
 })
+
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = vim.api.nvim_create_augroup("UserLspAttach", { clear = true }),
+  callback = function(args)
+    local client = args.data and vim.lsp.get_client_by_id(args.data.client_id)
+    if not client then
+      return
+    end
+
+    local supports_formatting = client:supports_method("textDocument/formatting", args.buf)
+      or client:supports_method("textDocument/rangeFormatting", args.buf)
+
+    require("config.keymaps").setup_lsp_buffer_keymaps(args.buf, client.name, supports_formatting)
+  end,
+})
